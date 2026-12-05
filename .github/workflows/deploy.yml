@@ -22,6 +22,7 @@ jobs:
           touch .nojekyll
           git config user.name "site-deploy"
           git config user.email "site-deploy@users.noreply.github.com"
+          git rm -q "$ZIP"
           git add -A
-          git commit -m "Deploy site build" || echo "no changes"
+          git commit -m "Deploy site build"
           git push
