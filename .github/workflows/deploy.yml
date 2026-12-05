@@ -2,7 +2,7 @@ name: deploy-site
 on:
   push:
     paths:
-      - "ahmed-portfolio.zip"
+      - "*.zip"
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,7 +14,9 @@ jobs:
       - name: Unpack the site into the repository root
         run: |
           set -e
-          unzip -q ahmed-portfolio.zip -d "$RUNNER_TEMP/site"
+          ZIP=$(ls -1 *.zip | head -1)
+          echo "using $ZIP"
+          unzip -q "$ZIP" -d "$RUNNER_TEMP/site"
           cp -a "$RUNNER_TEMP/site/ahmed-portfolio-site/." .
           touch .nojekyll
           git config user.name "site-deploy"
