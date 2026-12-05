@@ -14,7 +14,8 @@ jobs:
       - name: Unpack the site into the repository root
         run: |
           set -e
-          ZIP=$(ls -1 *.zip | head -1)
+          ZIP=$(ls -1 *.zip 2>/dev/null | head -1)
+          if [ -z "$ZIP" ]; then echo "no zip in the repository root"; exit 0; fi
           echo "using $ZIP"
           unzip -q "$ZIP" -d "$RUNNER_TEMP/site"
           cp -a "$RUNNER_TEMP/site/ahmed-portfolio-site/." .
